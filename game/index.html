@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雪山列车 · 最后一节车厢</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="wrap">
+<header><h1>🚂 雪山列车 · 最后一节车厢</h1><span class="sub">门锁住了，列车正穿过雪山。找到钥匙，在到站前出去。</span><span id="timer">00:00</span><button id="hintBtn">提示</button><button id="resetBtn">重开</button></header>
+<div id="scene">
+  <div class="window hot" id="winHot" title="窗外"><div class="mtn m1"></div><div class="mtn m2"></div><div class="mtn m3"></div><div class="ground"></div><div class="snow"></div></div>
+  <div id="poster" class="hot" title="时刻表"><b>雪山线时刻表</b><table>
+    <tr><td>云岭站</td><td>06:40</td></tr><tr><td>松涛站</td><td class="hl">08:16</td></tr>
+    <tr><td>雪原站</td><td>09:03</td></tr><tr><td>终点</td><td>10:30</td></tr></table>
+    <div style="font-size:11px;margin-top:6px">红笔圈住的，是下一站</div></div>
+  <div id="clock" class="hot" title="挂钟"><div class="hand" id="hh"></div><div class="hand" id="mh"></div><span>·</span></div>
+  <div id="desk"></div>
+  <div id="drawer" class="hot" title="抽屉">🔒 上锁的抽屉<br><small>四位密码</small></div>
+  <div id="lamp" class="hot off" title="台灯">💡</div>
+  <div id="fusebox" class="hot" title="配电箱">⚡ 配电箱<div id="dial"></div><div id="volt">电压 0V · 目标 220V</div><small>点一下转一格</small></div>
+  <div id="door" class="hot" title="车厢门"><div class="glass"><div class="snow"></div></div><div class="knob"></div><div class="plate">雪山站 →</div></div>
+  <div id="msg">你醒来时，车厢里只剩你一个人。先看看墙上的时刻表和挂钟。</div>
+</div>
+<div id="inv"><span class="label">🎒 物品栏（点选后去点门）</span><div class="slot" id="slot0"></div><div class="slot" id="slot1"></div><div class="slot" id="slot2"></div><span id="goal" style="margin-left:auto;opacity:.8">目标：打开抽屉 → 恢复供电 → 用钥匙开门</span></div>
+</div>
+
+<div class="modal" id="pad"><div class="card"><h2>🔢 抽屉密码锁</h2><p>四位数字。线索就在墙上，明摆着。</p><div id="code">____</div>
+<div class="keys" id="keys"></div><p><button id="padClose">先不输了</button></p></div></div>
+
+<div class="modal" id="win"><div class="card"><h2>🎉 门开了！</h2><p id="winText"></p><p>雪山在晨光里退向身后，列车稳稳停进雪山站。<br>你赶上了，刚刚好。</p><button onclick="location.reload()">再玩一次</button></div></div>
+
+<script src="game.js"></script></body></html>

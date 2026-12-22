@@ -1,0 +1,46 @@
+/* Snow Mountain Train carriage scene: layout, locks, inventory, modals. */
+*{box-sizing:border-box}body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#0b1626;color:#f4ead8;overflow:hidden}
+#wrap{height:100vh;display:flex;flex-direction:column}
+header{height:58px;display:flex;align-items:center;gap:16px;padding:0 20px;background:linear-gradient(90deg,#132a44,#1d3d5c);border-bottom:2px solid #c9a45c;z-index:5}
+header h1{font-size:20px;margin:0;letter-spacing:2px}header .sub{opacity:.75;font-size:13px}
+#timer{margin-left:auto;font-variant-numeric:tabular-nums;background:#081222;padding:7px 14px;border:1px solid #c9a45c;border-radius:20px}
+button{cursor:pointer;border:1px solid #c9a45c;background:#274b6e;color:#fff;border-radius:20px;padding:7px 16px;font-size:14px}button:hover{background:#35618c}
+#scene{position:relative;flex:1;background:linear-gradient(#2a1f18 0 12%,#4a3423 12% 78%,#2c1d13 78%);overflow:hidden}
+#scene:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.25) 118px 122px);pointer-events:none}
+.window{position:absolute;left:6%;top:9%;width:46%;height:52%;border:14px solid #1c130c;border-radius:18px;overflow:hidden;background:linear-gradient(#bfe3ff,#eaf7ff 55%,#fff);box-shadow:inset 0 0 60px #fff8,0 10px 30px #0008}
+.mtn{position:absolute;bottom:18%;width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:230px solid #7fa8c9}
+.mtn:after{content:"";position:absolute;left:-58px;top:0;border-left:58px solid transparent;border-right:58px solid transparent;border-bottom:82px solid #fff}
+.m1{left:-40px}.m2{left:190px;transform:scale(.78);opacity:.9}.m3{left:360px;transform:scale(.6)}
+.snow{position:absolute;inset:0;background-image:radial-gradient(#fff 2px,transparent 2.5px),radial-gradient(#fff 1.5px,transparent 2px);background-size:90px 70px,60px 55px;animation:fall 5s linear infinite}
+@keyframes fall{to{background-position:40px 140px,-30px 110px}}
+.ground{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#fff,#dbeeff)}
+.hot{position:absolute;cursor:pointer;transition:.2s}.hot:hover{filter:brightness(1.18);transform:translateY(-2px)}
+#poster{left:57%;top:8%;width:150px;padding:12px;background:#f2e3bd;color:#243447;border:6px solid #6b4a26;box-shadow:0 8px 20px #0009;text-align:center}
+#poster b{font-size:17px;letter-spacing:3px}#poster table{width:100%;font-size:13px;margin-top:8px;border-collapse:collapse}
+#poster td{padding:3px;border-top:1px dashed #998}#poster .hl{background:#b33a2b;color:#fff;font-weight:700;border-radius:3px}
+#clock{left:76%;top:7%;width:104px;height:104px;border-radius:50%;background:#f7ecd2;border:9px solid #6b4a26;color:#243447;box-shadow:0 8px 20px #0009}
+#clock span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700}
+.hand{position:absolute;left:50%;bottom:50%;width:4px;background:#243447;transform-origin:bottom;border-radius:3px}
+#hh{height:28px;transform:rotate(222deg)}#mh{height:40px;transform:rotate(96deg)}
+#desk{position:absolute;left:5%;bottom:15%;width:47%;height:17%;background:linear-gradient(#7a5230,#54371f);border-top:10px solid #96683c;box-shadow:0 18px 25px #000a}
+#drawer{left:9%;bottom:17.5%;width:24%;height:11%;background:#654226;border:3px solid #3c2714;display:grid;place-items:center;font-size:15px}
+#drawer.open{background:#2c1d10}
+#lamp{left:44%;bottom:32%;font-size:54px;text-shadow:0 0 26px #ffd977}
+#lamp.off{filter:grayscale(1);opacity:.45;text-shadow:none}
+#fusebox{left:58%;bottom:17%;width:132px;padding:12px;background:#31465c;border:4px solid #162636;border-radius:8px;text-align:center;box-shadow:0 8px 20px #0009}
+#dial{width:66px;height:66px;margin:8px auto;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8edf2,#7d8b99);position:relative;transition:transform .35s}
+#dial:after{content:"";position:absolute;left:50%;top:5px;width:5px;height:26px;background:#b33a2b;transform:translateX(-50%);border-radius:3px}
+#door{right:4%;top:24%;width:17%;height:62%;background:linear-gradient(90deg,#5d3d22,#7c5430 50%,#5d3d22);border:10px solid #2c1d10;border-radius:8px 8px 0 0;box-shadow:-12px 0 30px #0008}
+#door .glass{margin:14% auto;width:62%;height:34%;background:linear-gradient(#dff2ff,#fff);border:6px solid #2c1d10;border-radius:40px 40px 6px 6px;position:relative;overflow:hidden}
+#door .knob{position:absolute;left:12%;top:56%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#b8862e)}
+#door .plate{position:absolute;left:50%;top:66%;transform:translateX(-50%);background:#c9a45c;color:#2c1d10;padding:4px 12px;border-radius:4px;font-weight:700;white-space:nowrap}
+#msg{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);max-width:76%;background:#081222dd;border:1px solid #c9a45c;border-radius:12px;padding:12px 20px;font-size:16px;text-align:center;z-index:4}
+#inv{height:74px;display:flex;align-items:center;gap:12px;padding:10px 20px;background:#101f33;border-top:2px solid #c9a45c}
+#inv .label{opacity:.75}.slot{width:54px;height:54px;border:2px dashed #5b7b9c;border-radius:10px;display:grid;place-items:center;font-size:28px;background:#0a1729}
+.slot.full{border-style:solid;border-color:#c9a45c}.slot.sel{outline:3px solid #ffd977}
+.modal{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:9}
+.card{background:#16283f;border:2px solid #c9a45c;border-radius:16px;padding:26px;width:min(420px,92vw);text-align:center;box-shadow:0 24px 60px #000}
+#code{font-size:34px;letter-spacing:12px;background:#081222;border-radius:10px;padding:10px;margin:14px 0;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.keys button{font-size:20px;padding:13px;border-radius:10px}
+#win{display:none}
+@media(max-width:760px){header .sub{display:none}#poster{transform:scale(.72);transform-origin:top left}#clock{transform:scale(.72)}#fusebox{transform:scale(.78)}#door{width:24%}}
