@@ -1,3 +1,5 @@
+[![make.fun bounty](https://make.fun/badge/best-escape-room-game-20261221-1600.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600) [![rank](https://make.fun/badge/best-escape-room-game-20261221-1600/yangzhyang6-star/snow-train-escape-room/rank.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600) [![reward](https://make.fun/badge/best-escape-room-game-20261221-1600/yangzhyang6-star/snow-train-escape-room/reward.svg)](https://make.fun/bounty/best-escape-room-game-20261221-1600)
+
 # 雪山列车 · 最后一节车厢
 
 Snow Mountain Train: The Last Carriage — a complete, original escape room
